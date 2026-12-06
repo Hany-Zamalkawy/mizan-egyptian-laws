@@ -47,9 +47,11 @@
 ## Reliability additions in this delivery
 
 - `law_data_quality.py` validates required law/article fields, provides an exact-text content hash helper, and deterministically deduplicates keyed records before local exports. It keeps unkeyed rows and marks quality issues rather than dropping them.
-- `migrations/001_law_versions_and_amendments.sql` adds source-attributed version snapshots and amendment links to the existing PostgreSQL schema without rewriting existing rows. Read the migration header and `AUDIT.md` before applying it.
-- `docker-compose.yml` starts PostgreSQL 16 for local development. Set `PG_PASSWORD` in `.env`; the schema script runs only when Docker creates a fresh volume.
+- `migrations/001_law_versions_and_amendments.sql` and `migrations/002_product_platform.sql` add source-attributed versions, legal metadata, amendment links, retrieval, and warehouse structures without rewriting existing law/article rows. The API applies these migrations on startup. Read `AUDIT.md` before applying them to an existing database.
+- `docker-compose.yml` starts PostgreSQL/pgvector, the FastAPI backend, and the React interface. Set `PG_PASSWORD` and `ADMIN_TOKEN` in `.env` first.
 - Run the dependency-light checks with `python -m unittest discover -s tests`. These checks do not connect to a database or fetch legal sources.
+
+The platform also includes an Arabic interface, cited retrieval/RAG, law comparison and timelines, editor-reviewed procedures and amendment graph, update subscriptions, analytics, query-privacy-preserving evaluation, and a CI workflow. RAG generation and vector search require explicit model-provider credentials; otherwise the assistant returns sources or abstains. Seed imports remain unverified until an editor reviews sources and effective dates. See [Platform Guide](docs/PLATFORM.md) for run, editor, AI, and deployment instructions and [Roadmap Implementation](docs/ROADMAP_IMPLEMENTATION.md) for implementation boundaries.
 
 The repository's current SQL and DB adapter use PostgreSQL (`schema.sql`, `db_loader.py`), not MySQL. Do not point this code at a MySQL server. The referenced archive was unavailable for comparison; see `AUDIT.md` for evidence and limits.
 
@@ -64,7 +66,7 @@ python -m unittest discover -s tests
 python main.py --limit 5 --pages 1 --skip-upload
 ```
 
-For a local PostgreSQL instance, first run `Copy-Item .env.example .env`, then edit `.env` and set a private `PG_PASSWORD`; run `docker compose up -d postgres`. The first startup creates the schema and a named persistent volume. The local scraper writes output files and does not load its records into PostgreSQL; the database service is for the separate `db_loader.py`/Airflow path. Apply later schema changes explicitly with `psql -v ON_ERROR_STOP=1 -f migrations/001_law_versions_and_amendments.sql`.
+For the complete product app, use the container steps in [Platform Guide](docs/PLATFORM.md). The local scraper workflow below remains a separate ingestion path from the API and PostgreSQL product service.
 
 ## Curated legal data
 

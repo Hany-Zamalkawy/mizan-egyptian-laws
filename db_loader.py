@@ -16,6 +16,8 @@ Incremental Logic
 """
 
 import logging
+import hashlib
+import json
 import uuid
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -27,6 +29,7 @@ import psycopg2
 import psycopg2.extras
 
 from config import BASE_DIR, DBConfig, LogConfig
+from law_data_quality import validate_record
 
 # ─── Logging ────────────────────────────────────────────────────────────────────
 logging.basicConfig(
@@ -140,7 +143,7 @@ class DBLoader:
             "اتفاقية دولية": "اتفاقية",
         }
         valid_categories = {"قانون", "مرسوم", "قرار", "لائحة", "دستور", "اتفاقية", "أخرى"}
-        valid_statuses   = {"ساري", "ملغي", "معدل", "موقوف"}
+        valid_statuses   = {"ساري", "ملغي", "معدل", "موقوف", "غير متحقق"}
 
         normalized_category = category_aliases.get(category, category)
         safe_category = normalized_category if normalized_category in valid_categories else "أخرى"
@@ -174,11 +177,14 @@ class DBLoader:
             )
             row = cur.fetchone()
             law_id = row["law_id"]
+            cur.execute("""UPDATE laws SET text_status='unverified'
+                           WHERE law_id=%s AND last_verified_at IS NULL""", (law_id,))
 
         logger.debug("Upserted law %s/%s → law_id=%s", law_number, year, law_id)
         return law_id
 
-    def upsert_articles(self, law_id: uuid.UUID, articles: list[dict]) -> int:
+    def upsert_articles(self, law_id: uuid.UUID, articles: list[dict], source_url: Optional[str] = None,
+                        source_tier: Optional[str] = None) -> int:
         """
         Upsert all articles for a given law.
 
@@ -194,22 +200,34 @@ class DBLoader:
         if not articles:
             return 0
 
-        sql = """
-            INSERT INTO articles (law_id, article_number, content)
-            VALUES (%s, %s, %s)
-            ON CONFLICT (law_id, article_number)
-            DO UPDATE SET content = EXCLUDED.content;
-        """
-        rows = [
-            (str(law_id), art["article_number"], art["content"])
-            for art in articles
-        ]
-
+        valid = []
+        seen = set()
+        for art in articles:
+            number = str(art.get("article_number") or "").strip()
+            content = str(art.get("content") or "").strip()
+            if not number or not content or number in seen:
+                logger.warning("Skipping incomplete/duplicate article", extra={"law_id": str(law_id)})
+                continue
+            seen.add(number)
+            valid.append((number, content))
         with self.cursor() as cur:
-            psycopg2.extras.execute_batch(cur, sql, rows, page_size=100)
-
-        logger.debug("Upserted %d articles for law_id=%s", len(rows), law_id)
-        return len(rows)
+            cur.execute("SELECT source_url FROM laws WHERE law_id=%s", (str(law_id),))
+            law_row = cur.fetchone()
+            resolved_source = source_url or (law_row["source_url"] if law_row else None)
+            for number, content in valid:
+                cur.execute("""INSERT INTO articles(law_id,article_number,content)
+                    VALUES (%s,%s,%s) ON CONFLICT(law_id,article_number)
+                    DO UPDATE SET content=EXCLUDED.content WHERE articles.content IS DISTINCT FROM EXCLUDED.content""",
+                    (str(law_id), number, content))
+                if resolved_source:
+                    digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+                    cur.execute("""INSERT INTO law_versions(law_id,article_number,version_label,
+                        source_url,source_tier,content,content_sha256,is_verified)
+                        VALUES (%s,%s,%s,%s,%s,%s,%s,FALSE) ON CONFLICT DO NOTHING""",
+                        (str(law_id), number, "observed:" + digest, resolved_source, source_tier,
+                         content, digest))
+        logger.debug("Idempotently upserted %d articles and source snapshots for law_id=%s", len(valid), law_id)
+        return len(valid)
 
     # ── Batch Load ────────────────────────────────────────────────────────────
     def load_laws(
@@ -217,6 +235,7 @@ class DBLoader:
         laws: list[dict],
         pdf_uris: Optional[dict[str, str]] = None,
         json_uris: Optional[dict[str, str]] = None,
+        run_id: Optional[str] = None,
     ) -> dict:
         """
         Batch-load a list of law dicts into PostgreSQL.
@@ -235,9 +254,25 @@ class DBLoader:
         pdf_uris  = pdf_uris  or {}
         json_uris = json_uris or {}
 
-        stats = {"loaded": 0, "articles_total": 0, "failed": 0}
+        run_id = run_id or uuid.uuid4().hex
+        stats = {"loaded": 0, "articles_total": 0, "failed": 0,
+                 "quality_passed": 0, "quality_failed": 0}
 
         for law in laws:
+            issues = validate_record(law)
+            stats["quality_failed" if issues else "quality_passed"] += 1
+            fatal = any(issue in issues for issue in ("missing_title", "missing_law_number", "invalid_year"))
+            with self.cursor() as cur:
+                checks = issues or ["structural_validation"]
+                for check in checks:
+                    cur.execute("""INSERT INTO data_quality_results(run_id,law_id,check_name,passed,details)
+                                  VALUES (%s,NULL,%s,%s,%s::jsonb)""",
+                                (run_id, check, not bool(issues), json.dumps({"law_number":law.get("law_number"),
+                                  "year":law.get("year"),"issues":issues}, ensure_ascii=False)))
+            if fatal:
+                stats["failed"] += 1
+                logger.warning("Skipping structurally invalid law", extra={"run_id":run_id,"issues":issues})
+                continue
             law_number = law["law_number"]
             year       = int(law["year"])
             key        = f"{law_number}/{year}"
@@ -248,14 +283,16 @@ class DBLoader:
                     year         = year,
                     title        = law.get("title", ""),
                     category     = law.get("category", "قانون"),
-                    status       = law.get("status", "ساري"),
+                    status       = law.get("status", "غير متحقق"),
                     issue_date   = law.get("issue_date"),
                     source_url   = law.get("source_url"),
                     pdf_gcs_uri  = pdf_uris.get(key),
                     json_gcs_uri = json_uris.get(key),
                     raw_text     = law.get("raw_text"),
                 )
-                art_count = self.upsert_articles(law_id, law.get("articles", []))
+                art_count = self.upsert_articles(law_id, law.get("articles", []),
+                                                 source_url=law.get("source_url"),
+                                                 source_tier=law.get("source_tier"))
                 stats["loaded"]         += 1
                 stats["articles_total"] += art_count
             except Exception as exc:
