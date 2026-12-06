@@ -1,0 +1,742 @@
+{
+  "catalog_version": "1.0",
+  "updated_on": "2026-11-29",
+  "selection_policy": "Prefer Egyptian government portals and the Official Gazette for primary texts. Use Manshurat as a legal-document index or secondary mirror only when an official text is unavailable; preserve the issuing authority and publication reference.",
+  "sources": [
+    {
+      "source_id": "moie_traffic_portal",
+      "name_ar": "بوابة مرور مصر - وزارة الداخلية",
+      "organization_ar": "وزارة الداخلية المصرية",
+      "url": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/traffic-control-in-public-roads.aspx",
+      "source_tier": "primary_government",
+      "coverage": "قانون المرور رقم 66 لسنة 1973 وخدمات المرور وقواعد الطرق؛ يقرأ مع تعديل القانون 17 لسنة 2024 وقرارات اللائحة التنفيذية والمحافظين.",
+      "notes": "مصدر وزارة الداخلية للمعلومات والخدمات. أضيف سجل رسمي لمحكمة النقض لتعديل 17/2024 ونسخة عدد الجريدة الرسمية لدى مستودع ثانوي؛ راجع اللائحة وقرارات تحديد أماكن الإيواء والنفقات."
+    },
+    {
+      "source_id": "consumer_protection_authority",
+      "name_ar": "جهاز حماية المستهلك - التشريعات والإرشادات والشكاوى",
+      "organization_ar": "جهاز حماية المستهلك المصري",
+      "url": "https://cpa.gov.eg/ar-eg/%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D8%A7%D8%AA",
+      "source_tier": "primary_government_authority",
+      "coverage": "قانون حماية المستهلك رقم 181 لسنة 2018، الأسئلة الشائعة، وسياسة الشكاوى والاستبدال والاسترجاع",
+      "notes": "افصل بين نص القانون وبين إرشادات الجهاز، وسجل الاستثناءات وشروط كل مسار."
+    },
+    {
+      "source_id": "labor_law_14_2025_gazette_copy",
+      "name_ar": "قانون العمل رقم 14 لسنة 2025 - نسخة الجريدة الرسمية",
+      "organization_ar": "مصلحة الضرائب المصرية (مستضيف رسمي لنسخة القانون)",
+      "url": "https://portal.eta.gov.eg/sites/default/files/2026-03/law.no_.14.of_.2025.pdf",
+      "source_tier": "official_gazette_copy",
+      "coverage": "النص الكامل لقانون العمل رقم 14 لسنة 2025، الجريدة الرسمية العدد 18 تابع بتاريخ 3 مايو 2025",
+      "notes": "مواد ساعات العمل والراحة قد تقيدها استثناءات أو قرارات تنفيذية؛ سجل رقم المادة ونص الاستثناء معًا."
+    },
+    {
+      "source_id": "rent_law_165_2025",
+      "name_ar": "القانون رقم 165 لسنة 2025 - المطابع الأميرية",
+      "organization_ar": "الهيئة العامة لشئون المطابع الأميرية",
+      "url": "https://alamiria.com/Sec/TashTxt?id=PQXvLW52gd8%3D",
+      "source_tier": "official_legislation_portal",
+      "coverage": "تعديل القانون رقم 4 لسنة 1996 وإضافة المادة الثانية مكررًا بشأن انتهاء عقد الإيجار وأمر الإخلاء",
+      "notes": "يقرأ مع عقد الإيجار والقانون 4 لسنة 1996 والقانون 164 لسنة 2025 بحسب نطاق الحالة."
+    },
+    {
+      "source_id": "alamiria_gazette",
+      "name_ar": "الهيئة العامة لشئون المطابع الأميرية - الجريدة الرسمية والوقائع المصرية",
+      "organization_ar": "الهيئة العامة لشئون المطابع الأميرية",
+      "url": "https://alamiria.com/Sec/Home",
+      "source_tier": "official_publication",
+      "coverage": "النشر الرسمي للقوانين والقرارات وأعداد الجريدة الرسمية والوقائع المصرية",
+      "notes": "اعتمد نسخة العدد الرسمي عند توفرها، وسجل رقم العدد وتاريخه وصفحته في بيانات كل نص."
+    },
+    {
+      "source_id": "criminal_procedure_174_2025_official_copy",
+      "name_ar": "قانون الإجراءات الجنائية رقم 174 لسنة 2025 - نسخة الجريدة الرسمية لدى وزارة العدل",
+      "organization_ar": "وزارة العدل المصرية",
+      "url": "https://moj.gov.eg/backend/api/documents/download/20F3150C-29F1-487E-A0F0-FCCE10CB207B",
+      "source_tier": "official_gazette_copy",
+      "coverage": "قانون الإجراءات الجنائية رقم 174 لسنة 2025، المنشور بالجريدة الرسمية العدد 45 مكرر (د) بتاريخ 12 نوفمبر 2025",
+      "notes": "اقرأ مع القانون 160 لسنة 2026 المنشور على المطابع الأميرية؛ عُدّل موعد النفاذ إلى 1 أكتوبر 2027."
+    },
+    {
+      "source_id": "investment_legislation_portal",
+      "name_ar": "بوابة التشريعات - وزارة الاستثمار والتجارة الخارجية",
+      "organization_ar": "وزارة الاستثمار والتجارة الخارجية",
+      "url": "https://www.mift.gov.eg/legislation/index",
+      "source_tier": "government_portal",
+      "coverage": "تشريعات الاستثمار والتجارة الخارجية",
+      "notes": "مصدر حكومي موضوعي جيد للقوانين والقرارات في نطاق الوزارة؛ تحقق من نص الجريدة الرسمية عند استخدامه كمصدر ملزم."
+    },
+    {
+      "source_id": "moj_portal",
+      "name_ar": "بوابة وزارة العدل المصرية",
+      "organization_ar": "وزارة العدل المصرية",
+      "url": "https://moj.gov.eg/",
+      "source_tier": "government_portal",
+      "coverage": "الخدمات القضائية والعدلية والمعلومات القانونية وروابط الجهات القضائية",
+      "notes": "لإرشاد المستخدم إلى الخدمات الرسمية؛ لا تعامل الأخبار أو صفحات الخدمة كنص تشريعي."
+    },
+    {
+      "source_id": "manshurat_labor_14_2025",
+      "name_ar": "قانون العمل رقم 14 لسنة 2025 - منشورات قانونية",
+      "organization_ar": "منشورات قانونية (مستودع تشريعي غير حكومي)",
+      "url": "https://temp.manshurat.org/content/qnwn-lml-ljdyd-rqm-14-lsn-2025",
+      "source_tier": "secondary_legal_repository",
+      "coverage": "نسخة قانون العمل رقم 14 لسنة 2025 وبيانات النشر والتطبيق",
+      "notes": "مصدر مساعد للوصول للنص؛ طابق المواد مع عدد الجريدة الرسمية قبل نشر إجابة موضوعية. القانون يبدأ العمل به في 1 سبتمبر 2025 بحسب بيانات الصفحة."
+    },
+    {
+      "source_id": "manshurat_personal_status_25_1929",
+      "name_ar": "قانون الأحوال الشخصية رقم 25 لسنة 1929 - منشورات قانونية",
+      "organization_ar": "منشورات قانونية (مستودع تشريعي غير حكومي)",
+      "url": "https://manshurat.org/node/12369",
+      "source_tier": "secondary_legal_repository",
+      "coverage": "قانون الأحوال الشخصية رقم 25 لسنة 1929 وتعديلاته",
+      "notes": "حالة الوثيقة في المستودع: معدل. لا تستخدم نسخة منفردة دون جمع التعديلات ذات الصلة والتحقق من النص النافذ."
+    },
+    {
+      "source_id": "idsc_law_copies",
+      "name_ar": "مركز المعلومات ودعم اتخاذ القرار - نسخ قوانين مصرية",
+      "organization_ar": "مركز المعلومات ودعم اتخاذ القرار بمجلس الوزراء",
+      "url": "https://idsc.gov.eg/upload/DocumentLibrary/AttachmentA/10385/5.pdf",
+      "source_tier": "government_hosted_copy",
+      "coverage": "نسخة قانون حماية البيانات الشخصية رقم 151 لسنة 2020؛ وتوجد نسخة أخرى لقانون التأمينات رقم 148 لسنة 2019",
+      "notes": "نسخ قوانين مستضافة على موقع جهة حكومية، لكن يلزم مطابقة نصوصها مع أعداد الجريدة الرسمية والتعديلات اللاحقة."
+    },
+    {
+      "source_id": "sis_official_gazette_index",
+      "name_ar": "أرشيف الجريدة الرسمية عبر الهيئة العامة للاستعلامات",
+      "organization_ar": "الهيئة العامة للاستعلامات - مستودع وثائق الجريدة الرسمية",
+      "url": "https://mediadr.sis.gov.eg/handle/123456789/49361",
+      "source_tier": "official_gazette_repository",
+      "coverage": "بيانات أعداد الجريدة الرسمية ونسخ قوانين التعديل، ومنها القانون 186 لسنة 2023 المعدل لقانون الطفل؛ يثبت القانون 186 لسنة 2023 تعديل المواد 23 و24 و113 و114 وإضافة المادة 72 مكررًا إلى قانون الطفل",
+      "notes": "استخدم ملف الجريدة الرسمي للتحقق من النص الحرفي، وسجل العدد والتاريخ لكل تعديل. استخدم النص المدمج الثانوي للمقابلة فقط؛ القانون 12 لسنة 2025 ألغى المادة 49 من قانون الطفل."
+    },
+    {
+      "source_id": "family_procedure_lawhub",
+      "name_ar": "قانون الأحوال الشخصية الإجرائي وقانون محاكم الأسرة - LawHub",
+      "organization_ar": "مستودع تشريعي غير حكومي",
+      "url": "https://lawhub.info/eg/?p=11675",
+      "source_tier": "secondary_legal_repository",
+      "coverage": "قانون إنشاء محاكم الأسرة 10 لسنة 2004، ومنصة قانونية مساعدة للوصول للنصوص",
+      "notes": "تحقق من الجريدة الرسمية والتعديلات والسوابق قبل تقديم تعليمات إجرائية."
+    },
+    {
+      "source_id": "manshurat_current_laws",
+      "name_ar": "منشورات قانونية - نصوص تشريعات وأحكام منشورة",
+      "organization_ar": "منشورات قانونية (مستودع غير حكومي)",
+      "url": "https://manshurat.org/node/31487",
+      "source_tier": "secondary_legal_repository",
+      "coverage": "قانون تقنية المعلومات 175 لسنة 2018، قانون البناء 119 لسنة 2008، الأحوال المدنية 143 لسنة 1994، وأحكام قضائية منشورة",
+      "notes": "مصدر بحثي ثانوي. النصوص قد تكون معدلة؛ طابق كل مادة مع الجريدة الرسمية واللائحة والقرارات اللاحقة."
+    },
+    {
+      "source_id": "mksegypt_law_archive",
+      "name_ar": "مكتبة قوانين مصر - MKSEgypt",
+      "organization_ar": "قاعدة قانونية غير حكومية",
+      "url": "https://mksegypt.org/ar/laws/24131",
+      "source_tier": "secondary_legal_repository",
+      "coverage": "قانون رقم 1 لسنة 2000 وقانون رقم 4 لسنة 1996 ونصوص وأحكام مصرية أخرى",
+      "notes": "استخدم للوصول إلى النص، ولا تعتبره بديلًا عن الجريدة الرسمية أو النسخة المدمجة بعد التعديلات."
+    },
+    {
+      "source_id": "eta_income_tax_legal_index",
+      "coverage": "قانون الضريبة على الدخل وتعديلاته، ومنها القانون 151 لسنة 2026 واستدراك تصحيح قوانين 149 و150 و151 لسنة 2026",
+      "name_ar": "مصلحة الضرائب المصرية - قوانين الضريبة على الدخل",
+      "notes": "فهرس رسمي وملفات قوانين؛ عند استخلاص أثر قانوني اقرأ نص القانون والاستدراك والجريدة الرسمية معًا.",
+      "organization_ar": "مصلحة الضرائب المصرية",
+      "source_tier": "government_primary_index",
+      "url": "https://eta.gov.eg/ar/content/qwanyn-aldrybt-ly-aldkhl"
+    },
+    {
+      "source_id": "eta_vat_legal_index",
+      "coverage": "قانون القيمة المضافة 67 لسنة 2016 وتعديلاته، ومنها 157 لسنة 2025 و149 لسنة 2026 والاستدراك",
+      "name_ar": "مصلحة الضرائب المصرية - قوانين الضريبة على القيمة المضافة",
+      "notes": "فهرس رسمي للملفات؛ لا تعتمد على النص الأصلي دون مراجعة التعديلات والاستدراك والقرارات التنفيذية.",
+      "organization_ar": "مصلحة الضرائب المصرية",
+      "source_tier": "government_primary_index",
+      "url": "https://eta.gov.eg/ar/content/qwanyn-aldrybt-ly-alqymt-almdaft"
+    },
+    {
+      "source_id": "notaries_evidence_law",
+      "coverage": "نص قانون الإثبات 25 لسنة 1968 وتعديلاته المنشورة",
+      "name_ar": "اتحاد موثقي مصر - قانون الإثبات",
+      "notes": "مصدر مهني غير الجريدة الرسمية؛ طابق النص والتعديلات مع النشر الرسمي عند الاستعمال.",
+      "organization_ar": "اتحاد موثقي مصر",
+      "source_tier": "professional_association_legal_text",
+      "url": "https://www.notariesofegypt.org/article.php?id=430"
+    },
+    {
+      "source_id": "wipo_evidence_law",
+      "coverage": "النص العربي لقانون الإثبات رقم 25 لسنة 1968 كما صدر؛ مرجع مساعد لمواد 10 إلى 13.",
+      "name_ar": "WIPO Lex - قانون الإثبات 25 لسنة 1968",
+      "notes": "سجل WIPO Lex يوثق القانون الأصلي الصادر عام 1968 ولا يثبت بمفرده دمج التعديلات اللاحقة. طابق مع فهرس وزارة المالية والجريدة الرسمية والنص المحدث قبل الاستخدام.",
+      "organization_ar": "المنظمة العالمية للملكية الفكرية",
+      "source_tier": "intergovernmental_legal_database",
+      "url": "https://www.wipo.int/wipolex/ar/legislation/details/22397"
+    },
+    {
+      "source_id": "lawhub_civil_procedure",
+      "coverage": "نص قانون المرافعات المدنية والتجارية رقم 13 لسنة 1968، مع المواد 63 و65 و67 و68 و70 وبيانات التعديلات المرتبطة.",
+      "name_ar": "LawHub - قانون المرافعات المدنية والتجارية",
+      "notes": "مستودع ثانوي يعرض نصًا مجمعًا وبيانات التعديلات. طابق النص مع الجريدة الرسمية، لا سيما المادة 65 وتعديلي 157/2024 و191/2020 للنصاب المالي، ومع الأحكام الخاصة بنوع الدعوى.",
+      "organization_ar": "مستودع قانوني غير حكومي",
+      "source_tier": "secondary_legal_repository",
+      "url": "https://lawhub.info/eg/?p=11332"
+    },
+    {
+      "name_ar": "بوابة مصلحة الضرائب - نسخة القانون المدني 131 لسنة 1948",
+      "coverage": "نسخة عربية حكومية من القانون المدني 131 لسنة 1948، ومنها المواد 147 و181-183 و558 و563 و565 و567.",
+      "source_tier": "government_hosted_law_copy",
+      "notes": "نسخة مستضافة على نطاق حكومي؛ طابق النص والتعديلات والقوانين الخاصة عند تطبيق مواد الإيجار.",
+      "url": "https://portal.eta.gov.eg/sites/default/files/2024-10/law-131-1948.pdf",
+      "source_id": "eta_civil_code_copy",
+      "organization_ar": "مصلحة الضرائب المصرية"
+    },
+    {
+      "notes": "راجع القرارات التنفيذية المرتبطة وتاريخ سريان النص قبل تطبيقه على واقعة.",
+      "source_id": "ministry_labor_law_14_2025",
+      "name_ar": "وزارة العمل - القوانين والتشريعات",
+      "organization_ar": "وزارة العمل المصرية",
+      "source_tier": "government_index_and_official_publication",
+      "official_text_url": "https://www.alamiria.com/Sec/TashTxt?id=vPdoWGGYwoE%3D",
+      "url": "https://www.labour.gov.eg/ar/القوانين-والتشريعات/",
+      "coverage": "قانون العمل 14 لسنة 2025 ومصادره الرسمية"
+    },
+    {
+      "name_ar": "البنك الأهلي المصري - دليل حماية المستهلك",
+      "coverage": "نسخة/معلومات عن قانون حماية المستهلك 181 لسنة 2018 وحق الاستبدال والإرجاع",
+      "source_tier": "government_owned_bank_hosted_copy",
+      "notes": "مصدر توعوي مستضاف لدى بنك حكومي؛ راجع نص القانون واللائحة والاستثناءات.",
+      "url": "https://www.nbe.com.eg/AssetsManager/21f05cd6-3a7c-4f51-89a0-8dfe6d40240e.pdf",
+      "source_id": "nbe_consumer_law_copy",
+      "organization_ar": "البنك الأهلي المصري"
+    },
+    {
+      "source_tier": "official_gazette_government_hosted_copy",
+      "notes": "تحقق من القرارات التنفيذية والسريان ونطاق التطبيق لكل مادة.",
+      "organization_ar": "نسخة حكومية مستضافة على بوابة مصلحة الضرائب المصرية",
+      "coverage": "النص الرسمي لقانون العمل 14 لسنة 2025، ومنه المواد 54 و99 و124 و128",
+      "url": "https://portal.eta.gov.eg/sites/default/files/2026-03/law.no_.14.of_.2025.pdf",
+      "source_id": "eta_labor_law_14_2025_gazette",
+      "name_ar": "الجريدة الرسمية - قانون العمل 14 لسنة 2025"
+    },
+    {
+      "source_tier": "government_agency_law_index",
+      "notes": "الفهرس مصدر رسمي للعثور على القانون؛ اقرأ النص واللائحة والاستثناءات قبل استخلاص حق محدد.",
+      "organization_ar": "جهاز حماية المستهلك",
+      "coverage": "فهرس تشريعات حماية المستهلك والقانون 181 لسنة 2018",
+      "url": "https://cpa.gov.eg/ar-eg/تشريعات",
+      "source_id": "consumer_protection_agency_laws",
+      "name_ar": "جهاز حماية المستهلك - التشريعات"
+    },
+    {
+      "source_tier": "intergovernmental_legal_database",
+      "organization_ar": "المنظمة العالمية للملكية الفكرية",
+      "source_id": "wipo_consumer_law",
+      "name_ar": "WIPO Lex - قانون حماية المستهلك رقم 181 لسنة 2018",
+      "coverage": "بيانات ونص عربي لقانون حماية المستهلك 181 لسنة 2018 وروابط النصوص ذات الصلة",
+      "notes": "مصدر تشريعي دولي مساعد؛ اللغة العربية هي المرجع، ويراجع جهاز حماية المستهلك واللائحة التنفيذية للتفاصيل العملية.",
+      "url": "https://www.wipo.int/wipolex/ar/legislation/details/19866"
+    },
+    {
+      "organization_ar": "محاكم مصر الاقتصادية",
+      "url": "https://elec.eecourts.gov.eg/assets/laws/16%20-%20%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83.pdf",
+      "notes": "نسخة مستضافة على نطاق جهة قضائية؛ تحقق من القانون واللائحة والتعديلات اللاحقة.",
+      "coverage": "نسخة قانون حماية المستهلك 181 لسنة 2018، ومنها المادة 22 عن ضمان السلع المعمرة",
+      "name_ar": "بوابة تشريعات المحاكم الاقتصادية - قانون حماية المستهلك",
+      "source_id": "court_hosted_consumer_law_copy",
+      "source_tier": "court_hosted_legal_copy"
+    },
+    {
+      "source_id": "lawhub_consumer_protection_181",
+      "name_ar": "LawHub - قانون حماية المستهلك 181 لسنة 2018",
+      "organization_ar": "مستودع قانوني غير حكومي",
+      "url": "https://lawhub.info/eg/?p=11330",
+      "source_tier": "secondary_consolidated_legal_text",
+      "coverage": "نصوص قانون حماية المستهلك، ومنها المادتان 30 و31 بشأن التقسيط والسداد المبكر",
+      "notes": "مستودع ثانوي؛ طابق النص مع الجريدة الرسمية واللائحة والتعديلات قبل تقديم إرشاد تطبيقي."
+    },
+    {
+      "source_id": "egyptian_bar_criminal_procedure",
+      "name_ar": "نقابة المحامين المصرية - واجبات مأموري الضبط القضائي",
+      "organization_ar": "نقابة المحامين المصرية",
+      "url": "https://egyls.com/%D9%88%D8%A7%D8%AC%D8%A8%D8%A7%D8%AA-%D9%85%D8%A3%D9%85%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%B6%D8%A8%D8%B7-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A6%D9%8A-%D9%88%D9%81%D9%82%D9%8B%D8%A7-%D9%84%D9%84%D9%82/",
+      "source_tier": "professional_association_explanation",
+      "coverage": "شرح واجبات مأموري الضبط القضائي وفق المادة 24 من قانون الإجراءات الجنائية رقم 150 لسنة 1950",
+      "notes": "مادة شرح ثانوية؛ راجع النص التشريعي والتعديلات وتاريخ الانتقال إلى القانون 174 لسنة 2025."
+    },
+    {
+      "source_id": "egyptian_bar_personal_status_25_1929",
+      "name_ar": "نقابة المحامين المصرية - شرح قانون الأحوال الشخصية 25 لسنة 1929",
+      "organization_ar": "نقابة المحامين المصرية",
+      "url": "https://egyls.com/%D8%A5%D9%84%D8%B2%D8%A7%D9%85-%D8%A7%D9%84%D8%B2%D9%88%D8%AC-%D8%A8%D8%A7%D9%84%D8%A5%D9%82%D8%B1%D8%A7%D8%B1-%D8%A8%D8%AD%D8%A7%D9%84%D8%AA%D9%87-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9/",
+      "source_tier": "professional_association_explanation",
+      "coverage": "شرح المادة 11 مكرر من قانون 25 لسنة 1929 المضافة بالقانون 100 لسنة 1985: الإفصاح عن الحالة الاجتماعية وإخطار الزوجات القائمات.",
+      "notes": "مصدر مهني شارح وليس الجريدة الرسمية. طابق النص مع قانون 25 لسنة 1929 وتعديل 100 لسنة 1985 والنصوص المدمجة والأحكام القضائية."
+    },
+    {
+      "source_id": "scc_egypt_family_law_decisions",
+      "name_ar": "المحكمة الدستورية العليا - أحكام ونصوص تشريعية",
+      "organization_ar": "المحكمة الدستورية العليا المصرية",
+      "url": "https://www.sccourt.gov.eg/",
+      "source_tier": "primary_judicial_source",
+      "coverage": "أحكام المحكمة ونصوص قانونية واردة بأسباب الأحكام، ومنها المادة 18 مكرر من قانون 25 لسنة 1929.",
+      "notes": "يستشهد بنصوص المواد داخل الأحكام كمصدر قضائي رسمي؛ تحقّق من الجريدة الرسمية عند الحاجة للنص التشريعي الحرفي."
+    },
+    {
+      "source_id": "egypt_dar_alifta_family_guidance",
+      "name_ar": "دار الإفتاء المصرية - إرشادات الأحوال الشخصية والنفقة",
+      "organization_ar": "دار الإفتاء المصرية",
+      "url": "https://www.dar-alifta.org/",
+      "source_tier": "official_religious_institution_guidance",
+      "coverage": "إرشادات تفسيرية عن نفقة العدة والمتعة ونفقة الأولاد في ضوء القانون المصري.",
+      "notes": "إرشاد رسمي لا يحل محل نص القانون أو الحكم القضائي؛ ميّز بين الرأي الإرشادي والتقدير الملزم في النزاع."
+    },
+    {
+      "source_id": "rent_law_164_2025_official_gazette",
+      "name_ar": "القانون 164 لسنة 2025 - الجريدة الرسمية",
+      "organization_ar": "الهيئة العامة لشئون المطابع الأميرية؛ أرشيف الجريدة الرسمية بالهيئة العامة للاستعلامات",
+      "url": "https://mediadr.sis.gov.eg/xmlui/bitstream/handle/123456789/105149/OG31_20250804_2885.pdf?isAllowed=y&sequence=2",
+      "official_text_url": "https://www.alamiria.com/Sec/TashTxt?id=WAxK4jFHfTk%3D",
+      "source_tier": "official_gazette_and_official_legislation_portal",
+      "coverage": "القانون 164 لسنة 2025، المواد 1 إلى 10، الجريدة الرسمية العدد 31 مكرر بتاريخ 4 أغسطس 2025.",
+      "notes": "اقرأ مع القانونين 49 لسنة 1977 و136 لسنة 1981 وقرارات مجلس الوزراء التنفيذية والتعديلات والقرارات اللاحقة."
+    },
+    {
+      "source_id": "cabinet_housing_updates",
+      "name_ar": "رئاسة مجلس الوزراء - قرارات وبيانات الإسكان",
+      "organization_ar": "رئاسة مجلس الوزراء المصرية",
+      "url": "https://cabinet.gov.eg/",
+      "source_tier": "primary_government_announcement",
+      "coverage": "إعلانات قرارات مجلس الوزراء المتعلقة بتنفيذ المادة 8 من القانون 164 لسنة 2025 وتمديد مواعيد طلب الوحدات البديلة.",
+      "notes": "ميّز بين إعلان الموافقة على مشروع قرار وبين نص القرار المنشور بالجريدة الرسمية؛ تحقق من النسخة المنشورة قبل تقرير إجراء نافذ."
+    },
+    {
+      "source_id": "manshurat_penal_code_58_1937",
+      "name_ar": "قانون العقوبات رقم 58 لسنة 1937 - منشورات قانونية",
+      "organization_ar": "منشورات قانونية (مستودع تشريعي غير حكومي)",
+      "url": "https://manshurat.org/node/14677",
+      "source_tier": "secondary_consolidated_legal_repository",
+      "coverage": "مواد مختارة من قانون العقوبات، ومنها النصب وخيانة الأمانة والتحرش؛ النص المدمج يحيل لبعض التعديلات.",
+      "notes": "مصدر ثانوي للنص المدمج. طابق كل مادة مع الجريدة الرسمية الخاصة بالتعديل، خصوصًا المواد 306 مكرر أ وب المعدلة بالقانونين 141 لسنة 2021 و185 لسنة 2023."
+    },
+    {
+      "source_id": "sis_gazette_penal_amendment_185_2023",
+      "name_ar": "القانون 185 لسنة 2023 بتعديل قانون العقوبات - الجريدة الرسمية",
+      "organization_ar": "الهيئة العامة لشئون المطابع الأميرية؛ أرشيف الجريدة الرسمية بالهيئة العامة للاستعلامات",
+      "url": "https://mediadr.sis.gov.eg/bitstream/handle/123456789/49252/OG48_20231204_0120.pdf?isAllowed=y&sequence=2",
+      "source_tier": "official_gazette",
+      "coverage": "الجريدة الرسمية العدد 48 مكرر (ب) بتاريخ 4 ديسمبر 2023، وتعديل المواد 306 مكرر أ وب و309 مكرر ب من قانون العقوبات.",
+      "notes": "مصدر أولي لتعديل 185 لسنة 2023. اقرأه مع قانون 141 لسنة 2021 والنص المدمج لباقي المواد."
+    },
+    {
+      "source_id": "fra_hosted_gazette_penal_amendment_141_2021",
+      "name_ar": "القانون 141 لسنة 2021 بتعديل قانون العقوبات - نسخة حكومية مستضافة",
+      "organization_ar": "الهيئة العامة للرقابة المالية (مستضيف لنسخة الجريدة الرسمية)",
+      "url": "https://fra.gov.eg/wp-content/uploads/2022/05/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B5%D9%83%D9%88%D9%83-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AF%D9%8A%D8%A9-1-1.pdf",
+      "source_tier": "government_hosted_official_gazette_copy",
+      "coverage": "القانون 141 لسنة 2021 المنشور بالجريدة الرسمية العدد 32 مكرر (أ) بتاريخ 15 أغسطس 2021، المعدل للمادتين 306 مكرر أ وب من قانون العقوبات.",
+      "notes": "نسخة الجريدة الرسمية مستضافة لدى جهة حكومية. المادة 306 مكرر أ وب تم تعديلها لاحقًا بالقانون 185 لسنة 2023؛ استخدم النص اللاحق للمادة أ والفقرة الثانية من ب."
+    },
+    {
+      "source_id": "wipo_egypt_penal_code_58_1937",
+      "name_ar": "WIPO Lex - قانون العقوبات المصري 58 لسنة 1937",
+      "organization_ar": "المنظمة العالمية للملكية الفكرية",
+      "url": "https://www.wipo.int/wipolex/ar/legislation/details/19869",
+      "source_tier": "intergovernmental_legal_database",
+      "coverage": "نسخة عربية مساعدة من قانون العقوبات، مع نسخة مفهرسة تاريخيًا وفق تعديلات حتى 2018.",
+      "notes": "ليست نسخة مدمجة حديثة؛ لا تعتمدها منفردة للمواد التي عدلت بعد 2018. طابق مع الجريدة الرسمية والتعديلات اللاحقة."
+    },
+    {
+      "source_id": "manshurat_criminal_procedure_150_1950",
+      "name_ar": "قانون الإجراءات الجنائية 150 لسنة 1950 - منشورات قانونية",
+      "organization_ar": "منشورات قانونية (مستودع تشريعي غير حكومي)",
+      "url": "https://manshurat.org/node/14676",
+      "source_tier": "secondary_consolidated_legal_repository",
+      "coverage": "نص مدمج مساعد لمواد مختارة من قانون الإجراءات الجنائية، منها 34 و36 و40 و124 و139؛ يعرض الموقع آخر تعديل حتى القانون 189 لسنة 2020.",
+      "notes": "مصدر ثانوي. طابق النصوص مع الجريدة الرسمية والتعديلات والأحكام الدستورية. القانون 150 يظل سارياً حتى بدء القانون 174 في 1 أكتوبر 2027 وفق القانون 160 لسنة 2026."
+    },
+    {
+      "source_id": "ministry_finance_law_157_2024",
+      "name_ar": "القانون 157 لسنة 2024 - سجل التشريعات بوزارة المالية",
+      "organization_ar": "وزارة المالية المصرية",
+      "url": "https://mof.gov.eg/ar/legislation/legislation-66fba04be1ceb700085b001b",
+      "source_tier": "primary_government_legislation_index",
+      "coverage": "سجل حكومي للقانون 157 لسنة 2024 المعدل لبعض أحكام قانون المرافعات؛ يثبت رقم القانون وبيانات الجريدة الرسمية وحالة السريان ويوفر رابطًا لتنزيل النص.",
+      "notes": "تثبت الصفحة الحكومية رقم القانون وبيانات الجريدة الرسمية وحالة السريان، وتوفر رابط تنزيل النص. تنص الوزارة على أن النسخة الإلكترونية إرشادية وأن المرجع هو الجريدة الرسمية."
+    },
+    {
+      "source_id": "mof_evidence_law_25_1968",
+      "name_ar": "قانون الإثبات 25 لسنة 1968 - سجل التشريعات بوزارة المالية",
+      "organization_ar": "وزارة المالية المصرية",
+      "url": "https://mof.gov.eg/ar/legislation/legislation-5fe86ae87bfc600007cc0271",
+      "source_tier": "primary_government_legislation_index",
+      "coverage": "سجل حكومي للقانون 25 لسنة 1968 بشأن الإثبات في المواد المدنية والتجارية؛ يعرض الحالة ساريًا ورابط تنزيل النص.",
+      "notes": "تثبت الصفحة الحكومية حالة القانون وتوفر رابط تنزيل النص؛ تذكر أن النشر الإلكتروني إرشادي وأن مرجع النص هو الجريدة الرسمية. استخدم ملف الوزارة وWIPO Lex للمقابلة، وتحقق من التعديلات والنص الرسمي عند الحاجة.",
+      "official_text_pdf_url": "https://media.mof.gov.eg/mof-prd/1299_705e8a7b67.pdf?response-content-disposition=attachment%3B+filename%3D%221299.pdf%22%3B+filename%2A%3DUTF-8%27%271299.pdf"
+    },
+    {
+      "source_id": "cc_traffic_amendment_17_2024",
+      "name_ar": "القانون 17 لسنة 2024 بتعديل قانون المرور - فهرس التشريعات",
+      "organization_ar": "محكمة النقض المصرية",
+      "url": "https://cc.gov.eg/legislation/3222975678/%D8%A8%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D8%A8%D8%B9%D8%B6-%D8%A3%D8%AD%D9%83%D8%A7%D9%85-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D8%B1-%D8%A8%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%B1%D9%82%D9%85-66-%D9%84%D8%B3%D9%86%D8%A9-19",
+      "source_tier": "primary_judicial_legislation_index",
+      "coverage": "بيانات القانون 17 لسنة 2024 المعدل لقانون المرور 66 لسنة 1973، تاريخ النشر وعدد الجريدة الرسمية.",
+      "notes": "الفهرس القضائي مصدر حكومي لبيانات النشر، ونص القانون الكامل مدرج في نسخة الجريدة الرسمية المشار إليها في حقل record ذي الصلة."
+    },
+    {
+      "source_id": "sis_traffic_amendment_17_2024",
+      "name_ar": "تغطية رسمية لتعديل قانون المرور 17 لسنة 2024",
+      "organization_ar": "الهيئة العامة للاستعلامات",
+      "url": "https://sis.gov.eg/ar/الرئاسة/شئون-داخلية/القرارات-الرئاسية/الرئيس-السيسي-يوقع-تعديل-بعض-أحكام-قانون-المرور/",
+      "source_tier": "primary_government_announcement",
+      "coverage": "شرح موجز لغرض التعديل وإجراءات المركبات المهملة والمتروكة.",
+      "notes": "إعلان حكومي شارح لا يحل محل نص القانون والجريدة الرسمية."
+    },
+    {
+      "source_id": "nosi_law_148_2019_official_text",
+      "name_ar": "الهيئة القومية للتأمين الاجتماعي - قانون 148 لسنة 2019",
+      "organization_ar": "الهيئة القومية للتأمين الاجتماعي",
+      "url": "https://www.nosi.gov.eg/ar/Lists/NOSILibrary/2-12-2019%20%D9%83%D8%AA%D8%A7%D8%A8%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.pdf",
+      "source_tier": "official_agency_hosted_law_text",
+      "coverage": "النص الأصلي المنشور لقانون 148 لسنة 2019، المواد 21 و22 و25 و129 و130؛ طبعة سبتمبر 2019.",
+      "notes": "نسخة أصلية وليست نصًا مدمجًا بكل التعديلات؛ تحقق من الجريدة الرسمية لأي تعديل لاحق."
+    },
+    {
+      "source_id": "sis_law_11_2026_social_insurance",
+      "name_ar": "الهيئة العامة للاستعلامات - القانون 11 لسنة 2026",
+      "organization_ar": "الهيئة العامة للاستعلامات",
+      "url": "https://sis.gov.eg/ar/الرئاسة/شئون-داخلية/القرارات-الرئاسية/الرئيس-السيسي-يصدق-على-تعديل-بعض-أحكام-قانون-التأمينات-الاجتماعية-والمعاشات/",
+      "source_tier": "government_announcement_with_law_text",
+      "coverage": "خبر 7 يونيو 2026 ونص القانون 11 لسنة 2026 المعدل للمادة 111 من قانون التأمينات.",
+      "notes": "مصدر حكومي يورد النص؛ طابقه مع صورة الجريدة الرسمية."
+    },
+    {
+      "source_id": "nosi_work_injury_service",
+      "name_ar": "الهيئة القومية للتأمين الاجتماعي - إخطار إصابة العمل",
+      "organization_ar": "الهيئة القومية للتأمين الاجتماعي",
+      "url": "https://www.nosi.gov.eg/ar/Services/Pages/Info/%D8%A5%D8%AE%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%B5%D9%86%D8%AF%D9%88%D9%82-%D8%A8%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%88%D9%85%D9%88%D8%A7%D9%81%D8%A7%D8%AA%D9%87-%D8%A8%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%86%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D8%A7%D8%B2%D9%85%D8%A9.aspx",
+      "form_url": "https://www.nosi.gov.eg/ar/Services/SiteAssets/Pages/Info/%D8%A5%D8%AE%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%B5%D9%86%D8%AF%D9%88%D9%82-%D8%A8%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%88%D9%85%D9%88%D8%A7%D9%81%D8%A7%D8%AA%D9%87-%D8%A8%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%86%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D8%A7%D8%B2%D9%85%D8%A9/22%20-%D8%A5%D8%AE%D8%B7%D8%A7%D8%B1%20%20%D9%88%D9%82%D9%88%D8%B9%20%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9%20%D8%B9%D9%85%D9%84%20.pdf",
+      "source_tier": "official_agency_service_guidance",
+      "coverage": "شرح خدمة إخطار الهيئة بإصابة العمل، تصنيف المستندات حسب نوع الإصابة، وإرشادات النموذج.",
+      "notes": "إرشاد إداري رسمي وليس نصًا تشريعيًا؛ تحقق من المتطلبات الحالية والفئة ومكان الإصابة لدى مكتب التأمينات."
+    },
+    {
+      "source_id": "mof_gazette_law_148_2019",
+      "name_ar": "الجريدة الرسمية - القانون 148 لسنة 2019 (نسخة مستضافة بوزارة المالية)",
+      "organization_ar": "وزارة المالية المصرية - مستضيف نسخة الجريدة الرسمية",
+      "url": "https://media.mof.gov.eg/mof-prd/2076_aad99154bd.pdf?response-content-disposition=attachment%3B+filename%3D%222076.pdf%22",
+      "source_tier": "official_gazette_hosted_copy",
+      "coverage": "قانون التأمينات الاجتماعية والمعاشات 148 لسنة 2019، الجريدة الرسمية العدد 33 مكرر (أ) بتاريخ 19 أغسطس 2019، بما فيها مواد إصابات العمل 49-63.",
+      "notes": "نسخة العدد الرسمي المستضافة لدى وزارة المالية؛ راجع الاستدراكات والتعديلات اللاحقة قبل تقرير حكم نافذ."
+    },
+    {
+      "source_id": "nosi_survivor_pension_service",
+      "name_ar": "الهيئة القومية للتأمين الاجتماعي - صرف معاش المستحقين للوفاة",
+      "organization_ar": "الهيئة القومية للتأمين الاجتماعي",
+      "url": "https://www.nosi.gov.eg/ar/Services/Pages/Info/%D8%B5%D8%B1%D9%81-%D9%85%D8%B9%D8%A7%D8%B4-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AD%D9%82%D9%8A%D9%86-%D9%84%D9%84%D9%88%D9%81%D8%A7%D8%A9.aspx",
+      "source_tier": "official_agency_service_guidance",
+      "coverage": "شروط المستحقين بعد الوفاة، إجراءات طلب الصرف، وفئات المستندات والنموذج 28.",
+      "notes": "صفحة خدمة إرشادية لا تحل محل قانون 148/2019 وجدول 7 واللائحة؛ تحقق من المستندات الحالية حسب صفة المستحق.",
+      "form_url": "https://www.nosi.gov.eg/ar/Services/SiteAssets/Pages/Info/%D8%B5%D8%B1%D9%81-%D9%85%D8%B9%D8%A7%D8%B4-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AD%D9%82%D9%8A%D9%86-%D9%84%D9%84%D9%88%D9%81%D8%A7%D8%A9/%D9%86%D9%85%D9%88%D8%B0%D8%AC%2028-%D8%B7%D9%84%D8%A8%20%D8%B5%D8%B1%D9%81%20%D8%AD%D9%82%D9%88%D9%82%20%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D9%8A%D8%A9%20%D9%84%D8%AD%D8%A7%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%81%D9%8A%D8%AF%D9%8A%D9%86.pdf"
+    },
+    {
+      "source_id": "nosi_enrollment_informal",
+      "name_ar": "الهيئة القومية للتأمين الاجتماعي - العمالة غير المنتظمة",
+      "organization_ar": "الهيئة القومية للتأمين الاجتماعي",
+      "url": "https://www.nosi.gov.eg/ar/Services/Pages/Info/Informalemployment.aspx",
+      "source_tier": "official_agency_service_guidance",
+      "coverage": "التأمين على فئات العمالة غير المنتظمة يتطلب تقديم طلب الاشتراك بالنموذج 1 إلى مكتب التأمينات الذي يقع في دائرته النشاط، مع مستندات الهوية والمهنة والفئة. وتذكر الهيئة شهادة الميلاد المميكنة وبطاقة الرقم القومي، النماذج 3 و4 عند انطباقهما، تقرير اللياقة الطبية، ومستندات الحيازة الزراعية أو تدرج المهنة بحسب الفئة.",
+      "notes": "هذه قائمة إرشادية للعمالة غير المنتظمة وقد تختلف حسب الفئة والبيانات المتاحة؛ راجع المكتب المختص للحصول على أحدث قائمة ونماذج."
+    },
+    {
+      "source_id": "nosi_enrollment_construction",
+      "name_ar": "الهيئة القومية للتأمين الاجتماعي - عمال المقاولات والمحاجر والملاحات",
+      "organization_ar": "الهيئة القومية للتأمين الاجتماعي",
+      "url": "https://www.nosi.gov.eg/ar/Services/Pages/Info/InsuranceForContr.aspx",
+      "source_tier": "official_agency_service_guidance",
+      "coverage": "توضح الهيئة تقديم العامل طلب الاشتراك بالنموذج 43 إلى مكتبها، ثم إصدار بطاقة الاشتراك وخطاب الحالة التأمينية. ويستكمل العامل قياس المهارة والفحص الطبي الأولي خلال شهر من بدء الاشتراك وفق الإجراء المنشور.",
+      "notes": "خدمة محددة بفئات النشاط المذكورة؛ تحقق من انطباق الفئة ومن المستندات الحالية لدى مكتب التأمينات."
+    },
+    {
+      "source_id": "nosi_enrollment_abroad",
+      "name_ar": "الهيئة القومية للتأمين الاجتماعي - العاملون المصريون بالخارج",
+      "organization_ar": "الهيئة القومية للتأمين الاجتماعي",
+      "url": "https://www.nosi.gov.eg/ar/Services/Pages/Info/WorkingAbroad.aspx",
+      "source_tier": "official_agency_service_guidance",
+      "coverage": "للمصري الراغب في الاشتراك عن عمله بالخارج تعرض الهيئة نموذج 1 ومستندات الهوية واللياقة والمدة السابقة، مع مستند يثبت بدء العمل مثل جواز سفر سارٍ أو عقد العمل بالخارج بحسب حالة المؤمن عليه.",
+      "notes": "الخدمة تخص الفئات المحددة في المادة 2/ثالثًا وشروط عدم الخضوع للبندين أولاً وثانيًا؛ تتغير الأوراق بحسب نوع العمل ووثائقه."
+    },
+    {
+      "source_id": "nosi_enrollment_employer_file",
+      "name_ar": "الهيئة القومية للتأمين الاجتماعي - فتح ملف اشتراك منشأة",
+      "organization_ar": "الهيئة القومية للتأمين الاجتماعي",
+      "url": "https://www.nosi.gov.eg/ar/Services/Pages/Info/ANewEmployerFile.aspx",
+      "source_tier": "official_agency_service_guidance",
+      "coverage": "تطلب الهيئة من صاحب العمل التقدم لمكتب النشاط بالنموذج 2 خلال أسبوعين من بدء النشاط، مع مستندات بدء النشاط وتوقيع صاحب العمل ونموذج اشتراك 1 لكل عامل. وتوضح الخدمة إعادة صور النماذج بعد تسجيلها وفحص جدية النشاط.",
+      "notes": "هذا دليل خدمة لأصحاب العمل والملفات المنشأة؛ راجع المكتب المختص للتأكد من النماذج والوثائق السارية."
+    },
+    {
+      "source_id": "sis_law_12_2025_repeal_child_article_49",
+      "name_ar": "القانون 12 لسنة 2025 بإصدار قانون الضمان الاجتماعي - نسخة الجريدة الرسمية",
+      "organization_ar": "الهيئة العامة للاستعلامات - مستودع نسخ الجريدة الرسمية",
+      "url": "https://hrightsstudies.sis.gov.eg/media/29285/قانون-الضمان-الاجتماعي-رقم-12-لسنة-2025.pdf",
+      "source_tier": "official_gazette_copy",
+      "coverage": "المادة الرابعة تلغي صراحة المادة 49 من قانون الطفل 12 لسنة 1996؛ العدد 14 تابع بتاريخ 3 أبريل 2025",
+      "notes": "مصدر أولي لإثبات الإلغاء؛ لا تستخدم المادة 49 الملغاة كاستحقاق نافذ. تحقق من أحكام قانون الضمان الاجتماعي 12 لسنة 2025 ولائحته بدلًا منها."
+    },
+    {
+      "source_id": "mof_family_courts_law_10_2004_gazette",
+      "name_ar": "الجريدة الرسمية - قانون إنشاء محاكم الأسرة 10 لسنة 2004",
+      "organization_ar": "وزارة المالية المصرية - مستودع نسخ الجريدة الرسمية",
+      "url": "https://media.mof.gov.eg/mof-prd/1100_a5e6ce8477.pdf",
+      "source_tier": "official_gazette_copy_hosted_by_government",
+      "coverage": "القانون 10 لسنة 2004، الجريدة الرسمية العدد 12 تابع (أ) بتاريخ 18 مارس 2004؛ المواد 3 و6-15",
+      "notes": "هذه النسخة هي النص الأصلي عند الصدور. راجع التعديلات اللاحقة، ومنها القانون 215 لسنة 2017 للمادة 11، وقانون 1 لسنة 2000 والقواعد الإجرائية الحالية."
+    },
+    {
+      "source_id": "mof_civil_status_law_143_1994_gazette_copy",
+      "name_ar": "الجريدة الرسمية - قانون الأحوال المدنية 143 لسنة 1994",
+      "organization_ar": "مستودع نسخة الجريدة الرسمية",
+      "url": "https://www.elsayyad.net/Legislation/01/elsayyad_1994-143.pdf",
+      "source_tier": "gazette_scan_secondary_host",
+      "coverage": "نسخة مصورة من الجريدة الرسمية العدد 23 تابع بتاريخ 9 يونيو 1994، النص الأصلي لقانون الأحوال المدنية",
+      "notes": "مستضافة خارج بوابة حكومية؛ لا تثبت التعديلات اللاحقة. استخدمها للمقابلة التاريخية فقط، وتحقق من النص المدمج والتعديلات مثل القانون 165 لسنة 2022."
+    },
+    {
+      "source_id": "eastlaws_civil_status_amendment_165_2022",
+      "name_ar": "القانون 165 لسنة 2022 - تعديل سن بطاقة تحقيق الشخصية",
+      "organization_ar": "الشرق للأخبار القانونية (قاعدة تشريعية غير حكومية)",
+      "url": "https://www.eastlaws.com/legislation-full-text/ar/egypt/law/03-11-2022/no-165?id=2066531&type=1",
+      "source_tier": "secondary_legal_amendment_reference",
+      "coverage": "القانون 165 لسنة 2022 المنشور في العدد 44 تابع (أ)، استبدال سن 15 بسن 16 في المادة 48 من قانون الأحوال المدنية",
+      "notes": "مصدر ثانوي لبيانات التعديل والنشر؛ اعتمد الجريدة الرسمية للتحقق الحرفي، والجهة المختصة لإجراءات البطاقة الحالية."
+    },
+    {
+      "source_id": "sc_escc_gazette_law_175_2018",
+      "name_ar": "قانون مكافحة جرائم تقنية المعلومات 175 لسنة 2018 - نسخة الجريدة الرسمية",
+      "organization_ar": "المجلس الأعلى للثقافة (مستضيف نسخة الجريدة الرسمية)",
+      "url": "https://escc.gov.eg/assets/docs/law-175-2018.pdf",
+      "source_tier": "official_gazette_copy_hosted_by_government",
+      "coverage": "القانون 175 لسنة 2018، الجريدة الرسمية العدد 32 مكرر (ج) بتاريخ 14 أغسطس 2018؛ يتضمن مواد الدخول غير المشروع والاعتراض والاعتداء على الحسابات وبطاقات الدفع والخصوصية.",
+      "notes": "النص الأصلي الرسمي؛ اقرأ مع اللائحة التنفيذية والقوانين الأخرى ذات الصلة. لا تستنتج توصيف جريمة من وصف عام دون فحص الوقائع."
+    },
+    {
+      "source_id": "lawhub_building_law_119_2008",
+      "name_ar": "قانون البناء 119 لسنة 2008 - نص مدمج مساعد",
+      "organization_ar": "LawHub (مستودع قانوني غير حكومي)",
+      "url": "https://lawhub.info/eg/?p=11584",
+      "source_tier": "secondary_consolidated_legal_repository",
+      "coverage": "مواد مختارة من قانون البناء، ومنها 39 إلى 41.",
+      "notes": "مصدر ثانوي للنص المجمع؛ راجع وزارة الإسكان واللائحة التنفيذية والقرارات المحلية وتعديلات القانون قبل الاعتماد على إجراءات الترخيص."
+    },
+    {
+      "source_id": "escc_law_151_2020_gazette",
+      "name_ar": "قانون حماية البيانات الشخصية 151 لسنة 2020 - نسخة الجريدة الرسمية",
+      "organization_ar": "المجلس الأعلى للثقافة (مستضيف نسخة الجريدة الرسمية)",
+      "url": "https://escc.gov.eg/assets/docs/law-151-2020.pdf",
+      "source_tier": "official_gazette_copy_hosted_by_government",
+      "coverage": "قانون 151 لسنة 2020، الجريدة الرسمية العدد 28 مكرر (هـ) بتاريخ 15 يوليو 2020؛ حقوق أصحاب البيانات والالتزامات والجرائم والشكاوى.",
+      "notes": "النص الرسمي للقانون؛ يجب قراءته مع اللائحة التنفيذية بالقرار 816 لسنة 2025 ومواد الإصدار والاستثناءات والتشريعات القطاعية."
+    },
+    {
+      "source_id": "pdpl_exec_regulation_816_2025_copy",
+      "name_ar": "اللائحة التنفيذية لقانون حماية البيانات - القرار 816 لسنة 2025",
+      "organization_ar": "نسخة الوقائع المصرية مستضافة لدى جهة غير حكومية",
+      "url": "https://alphavito.com/wp-content/uploads/2026/11/Egypt-PDPL-Executive-Regulations-816-2025.pdf",
+      "source_tier": "gazette_copy_secondary_host",
+      "coverage": "قرار وزير الاتصالات 816/2025، الوقائع المصرية العدد 244 تابع (أ) بتاريخ 1 نوفمبر 2025.",
+      "notes": "نسخة مستضافة خارج البوابة الرسمية؛ طابقها مع الوقائع المصرية عند الحاجة للنص الحرفي. لا تفترض استمرار مهلة انتقالية أو عدم تمديدها دون مراجعة أحدث بيانات المركز."
+    },
+    {
+      "source_id": "mcit_pdpl_transition_statement_2026",
+      "name_ar": "وزارة الاتصالات - تصريح رسمي بشأن مهلة توفيق الأوضاع لقانون حماية البيانات",
+      "organization_ar": "وزارة الاتصالات وتكنولوجيا المعلومات",
+      "url": "https://mcit.gov.eg/Upcont/MediaCenter/MCIT%20in%20Press_ar_928202600Interview_with_Advisor_to_ICT_Minister_on_Personal_Data_Protection_AR_24092026.pdf",
+      "source_tier": "official_ministry_statement",
+      "coverage": "تصريح نشر في سبتمبر 2026 يفيد بأن مهلة توفيق الأوضاع كانت سارية حتى 1 نوفمبر 2026.",
+      "notes": "يثبت التصريح الوضع المعلن وقت نشره؛ تحقق من أي تمديد أو قرار لاحق قبل تقرير الالتزام بعد ذلك التاريخ."
+    },
+    {
+      "source_id": "law_9_2022_real_estate_registry_gazette_copy",
+      "name_ar": "القانون 9 لسنة 2022 المعدل لبعض أحكام قانون تنظيم الشهر العقاري",
+      "organization_ar": "الأهرام (مستضيف نسخة الجريدة الرسمية)",
+      "url": "https://gate.ahram.org.eg/media/News/2022/3/9/2022-637824260974323933-432.pdf",
+      "source_tier": "official_gazette_copy_hosted_by_press",
+      "coverage": "الجريدة الرسمية العدد 9 مكرر (أ) بتاريخ 6 مارس 2022؛ يتضمن تعديلات إجراءات الشهر العقاري والمواد 10 مكرر و21 و22 و23 مكرر وأحكام شهر حق الإرث.",
+      "notes": "نسخة منشورة للجريدة الرسمية على موقع صحفي وليست البوابة الرسمية للنشر التشريعي. النص المستخرج يراجع مع اللائحة التنفيذية وآخر تعليمات مكاتب الشهر العقاري قبل بيان الإجراءات الحالية."
+    },
+    {
+      "source_id": "esa_law_81_2016_official_gazette_copy",
+      "name_ar": "قانون الخدمة المدنية 81 لسنة 2016 - نسخة الجريدة الرسمية",
+      "organization_ar": "الهيئة المصرية للاستشعار من البعد وعلوم الفضاء (مستضيف نسخة الجريدة الرسمية)",
+      "url": "https://www.esa.gov.eg/files/laws/10.pdf",
+      "source_tier": "official_gazette_copy_hosted_by_government",
+      "coverage": "الجريدة الرسمية العدد 43 مكرر (أ) بتاريخ 1 نوفمبر 2016؛ يتضمن النص الأصلي لقانون الخدمة المدنية، ومنه مواد الإجازات 46 إلى 56.",
+      "notes": "النص المنشور هو النص الأصلي، بينما حالة القانون معدل. تحقّق من التعديلات واللائحة التنفيذية والأحكام القضائية ذات الصلة قبل استنتاج حق حالي."
+    },
+    {
+      "source_id": "uhia_law_2_2018_gazette",
+      "name_ar": "قانون التأمين الصحي الشامل 2 لسنة 2018 - نسخة الجريدة الرسمية",
+      "notes": "النص الأصلي لعام 2018؛ قانون 155 لسنة 2026 عدل أحكامًا تمويلية في المادتين 40 و42. التطبيق تدريجي بحسب المحافظة.",
+      "coverage": "الجريدة الرسمية العدد 2 تابع (ب)، 11 يناير 2018؛ مواد الإصدار والنطاق والتغطية والاشتراكات.",
+      "organization_ar": "الهيئة العامة للتأمين الصحي الشامل (مستضيف نسخة الجريدة الرسمية)",
+      "source_tier": "official_gazette_copy_hosted_by_law_enforcement_authority",
+      "url": "https://uhia.gov.eg/wp-content/uploads/2024/02/%D9%82%D8%A7%D9%86%D9%88%D9%862-%D9%84%D8%B3%D9%86%D8%A9-2018.pdf"
+    },
+    {
+      "source_id": "uhia_current_faq",
+      "name_ar": "هيئة التأمين الصحي الشامل - الأسئلة الشائعة",
+      "notes": "مصدر إرشادي تشغيلي قابل للتغيير؛ لا يعامل كنص تشريعي.",
+      "coverage": "تفسير الهيئة لشروط الانتفاع بالمادة 48، تطبيق النظام بحسب المحافظة، وخطوات ومستندات التسجيل المنشورة.",
+      "organization_ar": "الهيئة العامة للتأمين الصحي الشامل",
+      "source_tier": "official_authority_service_guidance",
+      "url": "https://uhia.gov.eg/%D8%A7%D9%84%D8%A3%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%A6%D8%B9%D8%A9/"
+    },
+    {
+      "source_id": "law_155_2026_uhi_gazette",
+      "name_ar": "القانون 155 لسنة 2026 - الجريدة الرسمية العدد 31 مكرر (أ)",
+      "notes": "بيانات العدد وناشره مثبتة بصفحة المستودع؛ يساندها إعلان رسمي من الهيئة العامة للاستعلامات عن توقيع القانون ونشره.",
+      "coverage": "قانون 155 لسنة 2026 المعدل لبعض أحكام قانون التأمين الصحي الشامل، منشور 2 أغسطس 2026؛ أضاف أحكامًا للمادة 42 وحذف عبارتين من المادة 40.",
+      "organization_ar": "المطابع الأميرية (بيانات العدد مستضافة في مستودع IDSC)",
+      "source_tier": "official_gazette_issue_copy_hosted_by_government_repository",
+      "url": "https://dspace.id.com.eg/items/64a7d7c7-0402-4794-b9d9-a97ef2069b50"
+    },
+    {
+      "notes": "القانون معدل مرات عديدة؛ لا يستخدم النص الأصلي وحده كصيغة موحدة نافذة. راجع التعديلات اللاحقة والاستدراكات.",
+      "url": "https://www.eta.gov.eg/sites/default/files/2024-03/law_no.91-2005.pdf",
+      "coverage": "النص الأصلي للقانون 91 لسنة 2005 ضمن فهرس مصلحة الضرائب لقوانين الضريبة على الدخل.",
+      "source_tier": "official_tax_authority_law_text",
+      "name_ar": "قانون الضريبة على الدخل 91 لسنة 2005",
+      "organization_ar": "مصلحة الضرائب المصرية",
+      "source_id": "eta_income_tax_law_91_2005"
+    },
+    {
+      "notes": "أدرجت مصلحة الضرائب استدراكًا لاحقًا لأخطاء مادية؛ عند الاستشهاد بأحكام محددة اقرأ الاستدراك المرفق في سجل المصادر.",
+      "url": "https://www.eta.gov.eg/sites/default/files/2026-08/law.no_.151.of_.2026.pdf",
+      "coverage": "القانون 151 لسنة 2026، الجريدة الرسمية العدد 30 مكرر (أ) بتاريخ 28 يوليو 2026؛ تعديل أحكام القانون 91 لسنة 2005.",
+      "source_tier": "official_gazette_copy_hosted_by_tax_authority",
+      "name_ar": "القانون 151 لسنة 2026 المعدل لقانون الضريبة على الدخل",
+      "organization_ar": "مصلحة الضرائب المصرية (مستضيف نسخة الجريدة الرسمية)",
+      "source_id": "eta_law_151_2026_income_tax_amendment"
+    },
+    {
+      "notes": "مهم لقراءة النص المنشور للقانون 151/2026؛ قد يتطلب استخراج نص صفحة الاستدراك أو مطابقة النسخة المصححة قبل إدخال ملخصات مواد بعينها.",
+      "url": "https://eta.gov.eg/sites/default/files/2026-08/law.no_.149.150.151.of_.2026.retractation.pdf",
+      "coverage": "استدراك الجريدة الرسمية العدد 32 مكرر بتاريخ 8 أغسطس 2026 لتصحيح أخطاء مادية في القوانين 149 و150 و151 لسنة 2026.",
+      "source_tier": "official_gazette_corrigendum_hosted_by_tax_authority",
+      "name_ar": "استدراك تصحيح القوانين 149 و150 و151 لسنة 2026",
+      "organization_ar": "مصلحة الضرائب المصرية (مستضيف نسخة الجريدة الرسمية)",
+      "source_id": "eta_law_151_2026_income_tax_corrigendum"
+    },
+    {
+      "notes": "فهرس اكتشاف ومتابعة؛ النص القانوني يرجع إلى الجريدة الرسمية.",
+      "url": "https://eta.gov.eg/ar/content/qwanyn-aldrybt-ly-aldkhl",
+      "coverage": "فهرس القوانين والتعديلات واللوائح ذات الصلة بضريبة الدخل؛ يتضمن 91/2005 وتعديل 151/2026 والاستدراك اللاحق.",
+      "source_tier": "official_tax_authority_legislation_index",
+      "name_ar": "مصلحة الضرائب المصرية - فهرس قوانين الضريبة على الدخل",
+      "organization_ar": "مصلحة الضرائب المصرية",
+      "source_id": "eta_income_tax_law_index"
+    },
+    {
+      "name_ar": "قانون الضريبة على العقارات المبنية 196 لسنة 2008",
+      "coverage": "النص الأساسي لقانون الضريبة العقارية 196 لسنة 2008.",
+      "url": "https://portal.eta.gov.eg/sites/default/files/2024-10/law-196-2008.pdf",
+      "source_id": "eta_law_196_2008_property_tax",
+      "source_tier": "official_tax_authority_law_text",
+      "notes": "نص أصلي سابق للتعديلات، لا يستخدم منفردًا كصيغة حالية بعد القانون 3 لسنة 2026.",
+      "organization_ar": "مصلحة الضرائب المصرية (مستضيف نص القانون)"
+    },
+    {
+      "name_ar": "القانون 3 لسنة 2026 المعدل لقانون الضريبة على العقارات المبنية",
+      "coverage": "القانون 3 لسنة 2026؛ تعديل المواد 4 و14 و16 و17 و18 و19 و20 و21 وإضافة أحكام، منشور بالجريدة الرسمية العدد 14 تابع (أ) في 2 أبريل 2026.",
+      "url": "https://www.alamiria.com/Sec/TashTxt?id=IC9djkqa+a4%3D",
+      "source_id": "alamiria_law_3_2026_property_tax",
+      "source_tier": "official_amiri_press_legislation_portal",
+      "notes": "مصدر تشريعي رسمي. راجع اللوائح والقرارات المكملة عند تقديم الإقرارات أو الطعون.",
+      "organization_ar": "الهيئة العامة لشئون المطابع الأميرية"
+    },
+    {
+      "name_ar": "نسخة العدد الرسمي المتضمن القانون 3 لسنة 2026",
+      "coverage": "الجريدة الرسمية العدد 14 تابع (أ) بتاريخ 2 أبريل 2026، القانون 3 لسنة 2026.",
+      "url": "https://dspace.id.com.eg/items/264b3862-3ab6-4778-921e-08725f7a4eed",
+      "source_id": "dspace_gazette_law_3_2026_property_tax",
+      "source_tier": "official_gazette_copy_hosted_by_external_repository",
+      "notes": "المستودع ليس جهة إصدار؛ يعرّف الملف بأنه نسخة عدد الجريدة الرسمية، ويستخدم للمضاهاة مع بوابة المطابع الأميرية.",
+      "organization_ar": "مكتبة الشرق الأوسط للخدمات الاقتصادية - مستودع إلكتروني للنسخة الرسمية"
+    },
+    {
+      "name_ar": "مصلحة الضرائب العقارية - صفحة الضريبة العقارية (إرشاد عام)",
+      "coverage": "معلومات عامة عن المكلف والإقرار والطعن؛ الصفحة تعرض حد إعفاء المسكن الخاص السابق لتعديل 2026.",
+      "url": "https://www.rta.gov.eg/الضريبة-على-العقارات-المبنية",
+      "source_id": "rta_property_tax_faq_stale_snapshot",
+      "source_tier": "official_authority_guidance_page_needs_post_2026_update",
+      "notes": "لا تعتمد على حد الإعفاء أو الإجراءات التي لم تحدثها الصفحة بعد القانون 3 لسنة 2026؛ النص المنشور بالقانون الأحدث مقدم عليها.",
+      "organization_ar": "مصلحة الضرائب العقارية"
+    },
+    {
+      "source_id": "itida_law_15_2004_gazette_copy",
+      "source_tier": "official_gazette_copy_hosted_by_regulator_english_translation",
+      "notes": "نسخة إنجليزية للنص الرسمي؛ الملخصات العربية ترجمة بالمعنى. اقرأ مع اللائحة التنفيذية وتعديلاتها.",
+      "name_ar": "قانون التوقيع الإلكتروني 15 لسنة 2004 - نسخة الجريدة الرسمية",
+      "coverage": "القانون 15 لسنة 2004، الجريدة الرسمية العدد 17 تابع (د) بتاريخ 22 أبريل 2004؛ نسخة إنجليزية على موقع ITIDA.",
+      "url": "https://www.itida.gov.eg/English/Documents/2.pdf",
+      "organization_ar": "هيئة تنمية صناعة تكنولوجيا المعلومات ITIDA"
+    },
+    {
+      "source_id": "itida_esign_current_guidance",
+      "source_tier": "official_regulator_guidance",
+      "notes": "إرشادات تشغيلية تتغير؛ تحقّق من قائمة مقدمي الخدمة المرخصين والوثائق والرسوم الحالية.",
+      "name_ar": "ITIDA - معلومات وخدمات التوقيع الإلكتروني",
+      "coverage": "دور الهيئة ومقدمو خدمات التوقيع والختم الإلكتروني المرخصون وخطوات الحصول على الشهادة.",
+      "url": "https://itida.gov.eg/Arabic/Pages/E-Signature.aspx",
+      "organization_ar": "هيئة تنمية صناعة تكنولوجيا المعلومات"
+    },
+    {
+      "source_id": "decision_467_2024_esign_executive_regulations",
+      "source_tier": "gazette_copy_hosted_by_non_government_entity",
+      "notes": "النسخة مستضافة لدى جهة غير حكومية؛ تُطابق مع الوقائع المصرية عند النزاع على النص الحرفي. ITIDA تنشر الإرشاد الحالي لقائمة المرخص لهم.",
+      "name_ar": "قرار 467 لسنة 2024 بتعديل اللائحة التنفيذية لقانون التوقيع الإلكتروني",
+      "coverage": "الوقائع المصرية العدد 141 تابع بتاريخ 2 يوليو 2024؛ تعديل اللائحة التنفيذية لقانون 15 لسنة 2004.",
+      "url": "https://www.mcsd.com.eg/backend/uploads/file-1746949835282-162268429.pdf",
+      "organization_ar": "نسخة الوقائع المصرية مستضافة لدى شركة مصر للمقاصة"
+    },
+    {
+      "url": "https://eca.org.eg/getattachment/ff331345-8276-43ec-9096-3fb3dfd281e7/%D9%86%D8%B5-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%81%D8%B3%D8%A9.pdf",
+      "source_id": "eca_competition_law_3_2005_consolidated",
+      "coverage": "نص القانون كما نشره الجهاز، ويضم تعديلات منها تعديلات 2022 ونظام التركز الاقتصادي.",
+      "notes": "الجهاز يذكر آخر تعديل للقانون في 2022؛ تقرأ الأحكام مع اللائحة التنفيذية المعدلة في 2024.",
+      "source_tier": "official_regulator_consolidated_law_text",
+      "organization_ar": "جهاز حماية المنافسة ومنع الممارسات الاحتكارية",
+      "name_ar": "قانون حماية المنافسة 3 لسنة 2005 وتعديل 175 لسنة 2022"
+    },
+    {
+      "url": "https://eca.org.eg/getattachment/019d8d04-50fc-4b78-997a-7e472aa21f38/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9.pdf",
+      "source_id": "eca_competition_exec_regulation_current",
+      "coverage": "اللائحة التنفيذية للقرار 1316 لسنة 2005 بتعديلاتها، ومنها قرار مجلس الوزراء 1120 لسنة 2024، ومواد البلاغات وفحص التركز الاقتصادي.",
+      "notes": "قرار 1120/2024 بدأ تطبيق الرقابة المسبقة على التركز الاقتصادي في 1 يونيو 2024؛ ارجع للنماذج والتوجيهات الحالية.",
+      "source_tier": "official_regulator_consolidated_executive_regulation",
+      "organization_ar": "جهاز حماية المنافسة ومنع الممارسات الاحتكارية",
+      "name_ar": "اللائحة التنفيذية لقانون حماية المنافسة - النص المدمج"
+    },
+    {
+      "url": "https://eca.org.eg/ar-eg/جهاز-حماية-المنافسة/القانون/قانون-حماية-المنافسة",
+      "source_id": "eca_competition_current_law_overview",
+      "coverage": "يؤكد الجهاز تعديلات القانون حتى 2022 وتعديلات اللائحة في 2024.",
+      "notes": "ملخص رسمي وتوجيهات، وليس بديلًا عن نص الجريدة الرسمية.",
+      "source_tier": "official_competition_authority_guidance",
+      "organization_ar": "جهاز حماية المنافسة ومنع الممارسات الاحتكارية",
+      "name_ar": "جهاز حماية المنافسة - سجل التعديلات القانونية"
+    },
+    {
+      "url": "https://eca.org.eg/ar-eg/جهاز-حماية-المنافسة/التركزات-الاقتصادية/الرقابة-المسبقة-على-التركزات-الاقتصادية",
+      "source_id": "eca_merger_control_guidance",
+      "coverage": "تطبيق الرقابة المسبقة على الاندماجات والاستحواذات منذ 1 يونيو 2024 في ضوء القانون 175/2022 وقرار 1120/2024.",
+      "notes": "الحدود المالية والرسوم والمستندات قابلة للتحديث؛ استخدم إرشادات الجهاز والنصوص النافذة وقت الإخطار.",
+      "source_tier": "official_competition_authority_procedure_guidance",
+      "organization_ar": "جهاز حماية المنافسة ومنع الممارسات الاحتكارية",
+      "name_ar": "جهاز حماية المنافسة - الرقابة المسبقة على التركزات الاقتصادية"
+    }
+  ]
+}
+

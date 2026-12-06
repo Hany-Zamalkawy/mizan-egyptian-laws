@@ -1,3 +1,387 @@
-# Mizan Egyptian Laws Pipeline
+# 🏛️ Egypt Legal Data Pipeline
 
-Project files have not been uploaded yet. The repository owner is changing this repository's visibility before the project snapshot is added.
+> Python data pipeline for collecting Egyptian legal source material, extracting article text, and loading records into cloud storage and PostgreSQL.
+
+---
+
+## 📐 Architecture Overview
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                      Apache Airflow DAG (02:00 UTC)                  │
+│                                                                       │
+│  check_new_laws ──► scrape_and_extract ──► upload_raw_to_gcs         │
+│                                                    │                  │
+│                                      transform_and_load_postgres      │
+│                                                    │                  │
+│                                           log_run_stats               │
+└─────────────────────────────────────────────────────────────────────┘
+           │                    │                         │
+    PostgreSQL           Google Cloud Storage        PostgreSQL
+    (dedup check)        Bronze Layer                Silver / Gold
+                         raw/json/<yr>/<num>.json    laws + articles
+                         raw/pdf/<yr>/<num>.pdf      tables
+```
+
+---
+
+## 📁 File Structure
+
+```
+
+ميزان/
+├── config.py              # Centralised config (reads from .env)
+├── scraper.py             # Web scraper: index + detail + PDF downloader
+├── gcp_storage.py         # Bronze layer: GCS uploader
+├── db_loader.py           # Silver layer: PostgreSQL upsert
+├── schema.sql             # DB schema: tables, indexes, FTS, views
+├── requirements.txt       # Python dependencies
+├── .env.example           # Environment variable template
+├── .gitignore
+├── dags/
+│   └── egypt_laws_dag.py  # Airflow DAG (5 tasks, daily at 02:00 UTC)
+├── cache/                 # Local PDF cache (gitignored)
+└── output/                # JSONL output files (gitignored)
+```
+
+## Reliability additions in this delivery
+
+- `law_data_quality.py` validates required law/article fields, provides an exact-text content hash helper, and deterministically deduplicates keyed records before local exports. It keeps unkeyed rows and marks quality issues rather than dropping them.
+- `migrations/001_law_versions_and_amendments.sql` adds source-attributed version snapshots and amendment links to the existing PostgreSQL schema without rewriting existing rows. Read the migration header and `AUDIT.md` before applying it.
+- `docker-compose.yml` starts PostgreSQL 16 for local development. Set `PG_PASSWORD` in `.env`; the schema script runs only when Docker creates a fresh volume.
+- Run the dependency-light checks with `python -m unittest discover -s tests`. These checks do not connect to a database or fetch legal sources.
+
+The repository's current SQL and DB adapter use PostgreSQL (`schema.sql`, `db_loader.py`), not MySQL. Do not point this code at a MySQL server. The referenced archive was unavailable for comparison; see `AUDIT.md` for evidence and limits.
+
+
+### Local quick start
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements_local.txt
+python -m unittest discover -s tests
+python main.py --limit 5 --pages 1 --skip-upload
+```
+
+For a local PostgreSQL instance, first run `Copy-Item .env.example .env`, then edit `.env` and set a private `PG_PASSWORD`; run `docker compose up -d postgres`. The first startup creates the schema and a named persistent volume. The local scraper writes output files and does not load its records into PostgreSQL; the database service is for the separate `db_loader.py`/Airflow path. Apply later schema changes explicitly with `psql -v ON_ERROR_STOP=1 -f migrations/001_law_versions_and_amendments.sql`.
+
+## Curated legal data
+
+The `Datasets/` directory contains a source-linked JSONL collection for citizen-facing legal search and retrieval. It is a selected, prioritized collection, not a complete set of Egyptian legislation. Coverage includes family matters, housing, employment, consumer rights, courts, traffic, social insurance, children, taxation, privacy, and digital transactions.
+
+Each article record identifies its law and article, source, retrieval date, text status, and currentness limits. The source catalog distinguishes official texts, government-hosted Gazette copies, secondary repositories, and administrative guidance. The priority catalog is a product heuristic; `metadata_verified_text_not_ingested` means a source was identified but article text has not been curated.
+
+### Curation rules
+
+- Prefer the Official Gazette and government sources. Record when a Gazette copy is hosted elsewhere.
+- Write one concise record per legal article. Label paraphrases and quotations accurately.
+- Keep amendment relationships and service procedures separate from statutory article summaries.
+- Check amendments, implementing regulations, and current agency guidance before adding time-sensitive rules.
+- Record uncertainty or source gaps instead of presenting an unverified claim as current law.
+
+The collection includes recent selections on real-estate registration, civil-service leave, universal health insurance, constructed-property tax, electronic signatures, and competition law. It also covers Civil Code Articles 181–183 on restitution of undue payments and early payments, using the government-hosted law text and recording the statutory conditions and exceptions. Some current service pages lag behind later statutory changes; the source catalog marks known cases so they are not mistaken for the latest law.
+
+`Datasets/citizen_law_priority_catalog.json` ranks 33 laws by expected everyday usefulness. The order is not based on measured search volume. Laws should be consolidated against their amendments before their summaries are used for case-specific guidance.
+
+The Airflow/GCP pipeline and the local Manshurat scraper are separate ingestion paths. The scraper’s selectors and provider coverage need validation when source sites change; the configured secondary sources are not substitutes for Gazette verification.
+
+---
+
+## 🔑 GCP Service Account Setup
+
+### Step 1 — Create a Service Account
+
+```bash
+# Replace with your project ID
+export PROJECT_ID="your-gcp-project-id"
+
+gcloud iam service-accounts create egypt-pipeline-sa \
+    --display-name="Egypt Laws Pipeline" \
+    --project="${PROJECT_ID}"
+```
+
+### Step 2 — Grant Required Roles
+
+```bash
+SA_EMAIL="egypt-pipeline-sa@${PROJECT_ID}.iam.gserviceaccount.com"
+
+# Cloud Storage admin (upload to bucket)
+gcloud projects add-iam-policy-binding "${PROJECT_ID}" \
+    --member="serviceAccount:${SA_EMAIL}" \
+    --role="roles/storage.admin"
+
+# (Optional) BigQuery for future Gold Layer
+gcloud projects add-iam-policy-binding "${PROJECT_ID}" \
+    --member="serviceAccount:${SA_EMAIL}" \
+    --role="roles/bigquery.dataEditor"
+```
+
+### Step 3 — Download the JSON Key
+
+```bash
+gcloud iam service-accounts keys create gcp_key.json \
+    --iam-account="${SA_EMAIL}"
+```
+
+> **⚠️ Security**: Never commit `gcp_key.json` to Git. It is already listed in `.gitignore`.  
+> On a GCP VM, prefer **Application Default Credentials** (no key file needed):  
+> ```bash
+> gcloud auth application-default login
+> ```
+
+### Step 4 — Create the GCS Bucket
+
+```bash
+gcloud storage buckets create "gs://egypt-laws-raw-data" \
+    --project="${PROJECT_ID}" \
+    --location="US" \
+    --uniform-bucket-level-access
+```
+
+---
+
+## 🚀 GCP VM Deployment
+
+### Prerequisites
+
+- GCP Compute Engine VM: **Ubuntu 22.04 LTS**, `e2-standard-4` (4 vCPU, 16 GB RAM) or larger.
+- VM has outbound internet access (for `apt`, `pip`, scraping).
+- Port **8080** open in the VM's firewall rule (Airflow UI).
+
+### One-Command Deployment
+
+```bash
+# 1. SSH into the VM
+gcloud compute ssh <VM_NAME> --zone=<ZONE>
+
+# 2. Upload pipeline files (from your local machine)
+gcloud compute scp --recurse ./ميزان/ <VM_NAME>:/tmp/pipeline/ --zone=<ZONE>
+
+# 3. On the VM — copy files and run deploy script
+sudo cp -r /tmp/pipeline/* /opt/egypt_pipeline/
+sudo chmod +x /opt/egypt_pipeline/deploy.sh
+sudo /opt/egypt_pipeline/deploy.sh
+```
+
+The script will print **Airflow admin credentials** and **PostgreSQL password** at the end.  
+Save them immediately — they are randomly generated and not stored elsewhere.
+
+---
+
+## ⚙️ Local Development Setup
+
+```bash
+# 1. Clone and enter project
+cd "ميزان/"
+
+# 2. Create virtual environment
+python3.10 -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Configure environment
+cp .env.example .env
+# Edit .env with your GCP project ID, PostgreSQL credentials, etc.
+
+# 5. Initialise the database
+psql -U postgres -c "CREATE DATABASE egypt_laws;"
+psql -U postgres -d egypt_laws -f schema.sql
+
+# 6. Run the scraper manually (test with a single year)
+python scraper.py --years 2024 --output ./output/laws_2024.jsonl
+
+# 7. Upload to GCS
+python -c "
+from gcp_storage import upload_laws_to_gcs
+import json, pathlib
+laws = [json.loads(l) for l in pathlib.Path('output/laws_2024.jsonl').read_text().splitlines() if l]
+upload_laws_to_gcs(laws)
+"
+
+# 8. Load into PostgreSQL
+python -c "
+from db_loader import DBLoader
+import json, pathlib
+laws = [json.loads(l) for l in pathlib.Path('output/laws_2024.jsonl').read_text().splitlines() if l]
+with DBLoader() as db:
+    db.load_laws(laws)
+"
+```
+
+---
+
+## 🔄 Airflow DAG Tasks
+
+| Task | Description | Key Config |
+|------|-------------|------------|
+| `check_new_laws` | Fetches existing `(law_number, year)` keys from PostgreSQL | — |
+| `scrape_and_extract` | Runs `scraper.py` for current + previous year | Rate-limited, retried |
+| `upload_raw_to_gcs` | Uploads JSON + PDFs to `egypt-laws-raw-data` GCS bucket | Bronze layer |
+| `transform_and_load_postgres` | Upserts laws & articles into `laws` + `articles` tables | Silver layer |
+| `log_run_stats` | Writes pipeline metrics to `scrape_log` table | Always runs |
+
+**Schedule**: `0 2 * * *` (02:00 AM UTC daily)  
+**Retries**: 3 × with 5-minute exponential back-off  
+**Failure alert**: Email to `ALERT_EMAIL`
+
+---
+
+## 🗄️ Database Schema
+
+### Tables
+
+| Table | Purpose |
+|-------|---------|
+| `laws` | Master law registry (UUID PK, Arabic FTS on title + body) |
+| `articles` | Individual articles (FK → laws, Arabic FTS on content) |
+| `scrape_log` | Pipeline run audit trail |
+
+### Full-Text Search Examples
+
+```sql
+-- Search laws containing "عمل" (labour)
+SELECT law_number, year, title
+FROM   laws
+WHERE  fts_title || fts_body @@ to_tsquery('simple', 'عمل')
+ORDER  BY ts_rank(fts_title || fts_body, to_tsquery('simple', 'عمل')) DESC;
+
+-- Search articles containing "إجازة" (leave)
+SELECT l.law_number, l.year, a.article_number, a.content
+FROM   articles a JOIN laws l USING (law_id)
+WHERE  a.fts_content @@ to_tsquery('simple', 'إجازة')
+LIMIT  20;
+
+-- Fuzzy title search (trigram)
+SELECT law_number, year, title
+FROM   laws
+WHERE  title % 'قانون العمل'
+ORDER  BY similarity(title, 'قانون العمل') DESC;
+```
+
+---
+
+## 🛡️ Security Checklist
+
+- [ ] `gcp_key.json` is **NOT** committed to Git (`.gitignore` enforces this)
+- [ ] `.env` is **NOT** committed to Git
+- [ ] PostgreSQL is bound to `localhost` only (`listen_addresses = 'localhost'`)
+- [ ] Airflow UI port 8080 is protected by VPC firewall (allowlist your IP)
+- [ ] Service account has **least-privilege** roles (Storage Admin only, not Project Owner)
+- [ ] GCS bucket has **uniform bucket-level access** enabled (no per-object ACLs)
+- [ ] Rotate the service account key every 90 days via:
+  ```bash
+  gcloud iam service-accounts keys create gcp_key_new.json --iam-account=<SA_EMAIL>
+  gcloud iam service-accounts keys delete <OLD_KEY_ID> --iam-account=<SA_EMAIL>
+  ```
+
+---
+
+## 🔧 Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| `403 Forbidden` from scraper | Playwright fallback activates automatically; check `ScraperConfig.USER_AGENTS` |
+| `google.auth.exceptions.DefaultCredentialsError` | Set `GCP_KEY_PATH` in `.env` or run `gcloud auth application-default login` |
+| Airflow scheduler not picking up DAG | Confirm `AIRFLOW__CORE__DAGS_FOLDER` points to `dags/` and restart scheduler |
+| PostgreSQL `ENUM` error on upsert | Unknown category/status values are mapped to `'أخرى'` / `'ساري'` by `db_loader.py` |
+| Tesseract not finding Arabic | Run `tesseract --list-langs` — must include `ara`; reinstall `tesseract-ocr-ara` |
+
+---
+
+## 📊 Monitoring
+
+```bash
+# Check Airflow service status
+systemctl status airflow-webserver
+systemctl status airflow-scheduler
+
+# View scheduler logs
+journalctl -u airflow-scheduler -f
+
+# Query pipeline run history
+psql -U pipeline_user -d egypt_laws -c "
+  SELECT run_date, laws_new, laws_failed, duration_seconds, status
+  FROM   scrape_log
+  ORDER  BY created_at DESC
+  LIMIT  10;
+"
+```
+
+---
+
+## 📜 License
+
+Internal — DEPI Final Project — Egypt Legal Data Pipeline
+
+
+Recent expansion added selected provisions from Personal Data Protection Law 151/2020, Social Insurance Law 148/2019, Child Law 12/1996, and a 2023 amendment record. Texts from consolidated secondary repositories are explicitly labeled and require Gazette cross-check before legal reliance. The ranking is an editorial prioritization for the project, not measured search-volume data.
+
+
+
+The latest tranche adds selected articles on khulʿ proceedings, family dispute settlement, civil-record corrections, online privacy violations, and building permits. These are paraphrases linked to legal repositories and corroborating legal references; verify the Gazette text, amendments, and applicable regulations before legal use.
+
+
+
+The 2026-10-16 expansion adds five records: Evidence Law 25/1968 Article 1, Civil and Commercial Procedure Law 13/1968 Article 63, and official amendment/correction relationships for Income Tax Law 91/2005 and VAT Law 67/2016 (including the ETA-listed 2026 correction for Laws 149/150/151). The source catalog now includes ETA tax indexes and legal text cross-check sources. Amendment relationships are intentionally not presented as consolidated legal advice.
+
+
+Expansion (2026-10-16): added citizen-focused Civil Code provisions 148-149 and refreshed the existing Article 147 source to a government-hosted copy (contracts and adhesion), Consumer Protection Law Article 17 (return right with exceptions), and an official-source relationship record for Labor Law 14/2025. Each item records source tier, text status, retrieval date, and a currentness caveat.
+
+
+
+Expansion (2026-10-16): added Labor Law 14/2025 Articles 54, 99, 124, and 128, covering maternity leave, new work arrangements, annual leave, and casual/new-child leave; added Consumer Protection Law Article 21 on defective or nonconforming goods. Sources include the Gazette copy hosted by ETA and the Consumer Protection Agency law index.
+
+
+Expansion (2026-10-16): added Civil Code Articles 558, 563, and 564 on lease definition, unspecified lease term/notice, and delivery condition, plus Consumer Protection Law Article 10 on invoices. Lease summaries explicitly distinguish Civil Code rules from special rent legislation; Consumer Protection sources now include WIPO Lex and the Consumer Protection Agency.
+
+
+Expansion (2026-10-16): added Civil Code Articles 568-570 on landlord repairs, damage to rented premises, and urgent repairs, plus Consumer Protection Law Article 22 on durable-goods warranties. These summaries retain conditions and caution against automatic rent deductions or warranty assumptions.
+
+
+Expansion (2026-10-16): added Evidence Law Articles 14 and 15 on private-document signatures and fixed dates, and Family Courts Law Article 7 on the settlement process and its time limit. Texts are paraphrased and identify the source tier and procedural caveats.
+
+
+Expansion (2026-11-11): added Civil Code Article 157 on remedies for nonperformance in bilateral contracts, and Consumer Protection Law Articles 30-31 on installment disclosures and early settlement. Consumer entries are paraphrases from a secondary consolidated repository with WIPO Lex cross-reference; verify amendments and implementing rules before case-specific use.
+
+
+Expansion (2026-11-11): added Article 1 of Law 4/1996 on the scope of civil-law tenancy rules and Article 24 of Criminal Procedure Law 150/1950 on receiving and forwarding criminal reports. The criminal-procedure record is explicitly transitional until 1 October 2027 under Law 160/2026; check special rent rules and amendments for every case.
+
+
+Expansion (2026-11-24): expanded Social Insurance Law 148/2019 coverage with Articles 21, 22, 25, 129, and 130 and the 2026 Law 11 amendment relationship for Article 111. The 300 actual-month early-retirement threshold applies since 1 January 2025. Article 111 concerns system financing, not individual eligibility. The 2019 NOSI PDF is the original edition, not a consolidated text; verify later Gazette amendments.
+
+
+Expansion (2026-11-24, Social Insurance injury tranche): added Law 148/2019 Articles 49-53 and 63 on wage compensation, transport costs, and permanent disability/death benefits. Added the NOSI work-injury notice and document checklist as a separate official service-guidance record, not as statutory text. Sources include the NOSI service page/form and the Gazette copy hosted by the Ministry of Finance.
+
+
+Expansion (2026-11-24, Social Insurance survivors tranche): added Articles 98-105 on survivor eligibility, family-member conditions, pension priority/combination and suspension, plus Articles 32-34 on funeral costs, death grant, and missing-person allowance. Added NOSI survivor-service guidance and separated procedural documents from statute summaries.
+
+
+Expansion (2026-11-24, Social Insurance enrollment tranche): added Articles 2, 1/9, 19, 117, and 136 on self-employed and informal-worker coverage, chosen insurable income, category-based contributions, income changes, and self-registration. Added NOSI service guidance for informal workers, construction/quarry/salt workers, Egyptians working abroad, and employer establishment files. Enrollment procedures and document lists remain distinct from statutory summaries and are date-sensitive.
+
+
+Expansion (2026-11-24, Evidence Law tranche): added Articles 62-63 on written commencement of proof and exceptions allowing witness evidence, plus Articles 103-104 on judicial admissions and their indivisibility rule. Refreshed the priority entry to the Ministry of Finance law index and added its hosted text PDF for cross-checking; caveats retain the Official Gazette as the legal publication reference.
+
+
+
+The citizen-law seed includes selected Civil Service Law 81/2016 leave provisions from its Official Gazette text; check amendments, the executive regulation, and relevant judgments before applying them to a current case.
+
+
+
+The citizen-law seed includes selected Universal Health Insurance Law 2/2018 provisions and a relationship record for Law 155/2026. Current enrollment remains dependent on governorate rollout and official authority guidance.
+
+
+
+The citizen-law seed includes selected Constructed Real Estate Tax Law 196/2008 provisions as amended by Law 3/2026. Its older tax-authority explainer has a superseded principal-residence exemption threshold; the gazetted 2026 amendment is recorded as the current statutory source.
+
+
+
+The citizen-law seed includes selected Electronic Signature Law 15/2004 provisions and a relationship record for the 2024 amendment to its executive regulation; legal evidentiary weight depends on the prescribed technical conditions.
+
+
+
+The citizen-law seed includes selected Competition Law 3/2005 provisions, its 2022 merger-control amendment, and the 2024 executive-regulation update. Merger notification thresholds and filing requirements must be checked against current ECA rules.
+
+
