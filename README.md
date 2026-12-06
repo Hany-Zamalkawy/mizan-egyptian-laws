@@ -1,3 +1,3 @@
 # Mizan Egyptian Laws Pipeline
 
-Updated project snapshot; full repository content is being published.
+Project files have not been uploaded yet. The repository owner is changing this repository's visibility before the project snapshot is added.
